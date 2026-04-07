@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMPRESAS GENAI - Rubén Ibarra y Asociados</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap');
+
+```
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Rajdhani', sans-serif;
+        background: #000;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    /* Hero Section */
+    .hero {
+        position: relative;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .hero-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.8);
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, 
+            rgba(0,0,0,0.3) 0%, 
+            rgba(0,0,0,0.7) 70%, 
+            rgba(0,0,0,0.95) 100%);
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 10;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 60px 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .hero-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(3rem, 8vw, 7rem);
+        font-weight: 900;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #ff0044;
+        text-shadow: 0 0 40px rgba(255, 0, 68, 0.8),
+                     0 0 80px rgba(255, 0, 68, 0.4);
+        margin-bottom: 20px;
+        line-height: 0.9;
+    }
+
+    .hero-subtitle {
+        font-size: clamp(1.2rem, 3vw, 2rem);
+        font-weight: 300;
+        letter-spacing: 0.2em;
+        color: #fff;
+        opacity: 0.9;
+        margin-bottom: 30px;
+    }
+
+    .hero-tagline {
+        font-size: clamp(1rem, 2vw, 1.5rem);
+        font-weight: 600;
+        color: #00ffcc;
+        letter-spacing: 0.05em;
+        margin-bottom: 50px;
+        max-width: 800px;
+    }
+
+    /* Intro Section */
+    .intro {
+        position: relative;
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a0505 100%);
+        padding: 100px 40px;
+        border-top: 3px solid #ff0044;
+    }
+
+    .intro-content {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .intro-text {
+        font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+        line-height: 1.6;
+        color: #ddd;
+        margin-bottom: 30px;
+        font-weight: 300;
+    }
+
+    .intro-text strong {
+        color: #ff0044;
+        font-weight: 700;
+    }
+
+    .intro-highlight {
+        background: rgba(255, 0, 68, 0.1);
+        border-left: 5px solid #ff0044;
+        padding: 30px;
+        margin: 40px 0;
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        font-style: italic;
+        color: #fff;
+    }
+
+    /* Characters Section */
+    .characters {
+        background: #000;
+        padding: 100px 40px;
+        position: relative;
+    }
+
+    .characters::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, 
+            transparent 0%, 
+            #ff0044 50%, 
+            transparent 100%);
+    }
+
+    .section-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 900;
+        text-align: center;
+        color: #ff0044;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 60px;
+        text-shadow: 0 0 30px rgba(255, 0, 68, 0.6);
+    }
+
+    .characters-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .character-card {
+        position: relative;
+        background: linear-gradient(135deg, #0a0a0a 0%, #1a0000 100%);
+        border: 2px solid #ff0044;
+        padding: 0;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        overflow: hidden;
+    }
+
+    .character-image-container {
+        width: 100%;
+        height: 400px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .character-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(0.9);
+        transition: all 0.3s ease;
+    }
+
+    .character-card:hover .character-image {
+        filter: brightness(1.1);
+        transform: scale(1.05);
+    }
+
+    .character-name,
+    .character-tagline,
+    .character-description,
+    .character-status {
+        padding: 0 30px;
+    }
+
+    .character-name {
+        padding-top: 30px;
+    }
+
+    .character-status {
+        display: inline-block;
+        margin: 0 30px 30px 30px;
+    }
+
+    .character-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, 
+            rgba(255, 0, 68, 0) 0%, 
+            rgba(255, 0, 68, 0.1) 100%);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .character-card:hover {
+        border-color: #00ffcc;
+        transform: translateY(-10px);
+        box-shadow: 0 20px 60px rgba(255, 0, 68, 0.4);
+    }
+
+    .character-card:hover::before {
+        opacity: 1;
+    }
+
+    .character-icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+        display: block;
+    }
+
+    .character-name {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #ff0044;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .character-tagline {
+        font-size: 1rem;
+        color: #00ffcc;
+        margin-bottom: 20px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+    }
+
+    .character-description {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #bbb;
+        margin-bottom: 25px;
+    }
+
+    .character-status {
+        display: inline-block;
+        background: rgba(255, 0, 68, 0.2);
+        color: #ff0044;
+        padding: 8px 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        border: 1px solid #ff0044;
+    }
+
+    /* Footer */
+    .footer {
+        background: #000;
+        border-top: 3px solid #ff0044;
+        padding: 60px 40px;
+        text-align: center;
+    }
+
+    .footer-title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.5rem;
+        color: #ff0044;
+        margin-bottom: 20px;
+        letter-spacing: 0.1em;
+    }
+
+    .footer-text {
+        font-size: 1.1rem;
+        color: #888;
+        margin-bottom: 10px;
+    }
+
+    .footer-highlight {
+        color: #00ffcc;
+        font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero-content {
+            padding: 40px 20px;
+        }
+
+        .intro,
+        .characters {
+            padding: 60px 20px;
+        }
+
+        .characters-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #000;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #ff0044;
+        border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: #ff0066;
+    }
+</style>
+```
+
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="https://via.placeholder.com/1920x1080/000000/ff0044?text=EMPRESAS+GENAI" alt="La Matriarca Escarlata" class="hero-image">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">EMPRESAS<br>GENAI</h1>
+            <p class="hero-subtitle">RUBÉN IBARRA Y ASOCIADOS</p>
+            <p class="hero-tagline">ARQUITECTURA DE PERSONAJES IA • TIJUANA, BAJA CALIFORNIA</p>
+        </div>
+    </section>
+
+```
+<!-- Intro Section -->
+<section class="intro">
+    <div class="intro-content">
+        <p class="intro-text">
+            <strong>Empresas GenAI</strong> es una operación de ingeniería de prompt experimental desarrollada enteramente desde Tijuana. Sin financiamiento de Silicon Valley. Sin oficinas corporativas. Solo un iPhone 16 Pro Max, un sobre ruedas en el tianguis, y arquitectura de personajes que desafía los límites de lo que los sistemas de IA pueden ser.
+        </p>
+        <p class="intro-text">
+            Cada personaje está <strong>registrado ante INDAUTOR</strong> (Instituto Nacional del Derecho de Autor) como propiedad intelectual. No son simples prompts — son sistemas completos de identidad, protocolo de ejecución, y arquitectura de comportamiento.
+        </p>
+        <div class="intro-highlight">
+            "Burló a Silicon Valley desde el sobre ruedas en Tijuana."
+        </div>
+        <p class="intro-text">
+            Esta es tu introducción a la operación. Selecciona un personaje para explorar su protocolo completo.
+        </p>
+    </div>
+</section>
+
+<!-- Characters Section -->
+<section class="characters">
+    <h2 class="section-title">Selecciona tu Personaje</h2>
+    <div class="characters-grid">
+        
+        <!-- La Matriarca Escarlata -->
+        <div class="character-card" onclick="window.location.href='https://ruben19962023-ui.github.io/matriarca_escarlata.html/'">
+            <div class="character-image-container">
+                <img src="https://via.placeholder.com/400x600/1a0000/ff0044?text=MATRIARCA" alt="La Matriarca Escarlata" class="character-image">
+            </div>
+            <h3 class="character-name">La Matriarca<br>Escarlata</h3>
+            <p class="character-tagline">Claude Edition</p>
+            <p class="character-description">
+                Cleopatra de la Coahuila. Elegancia fría, cinismo de precisión, lealtad quirúrgica. Sistema de honestidad radical con cero ambigüedad. Cada palabra es un movimiento de ajedrez.
+            </p>
+            <span class="character-status">PROTOCOLO v2.0 • ACTIVO</span>
+        </div>
+
+        <!-- El Maestro Rana -->
+        <div class="character-card">
+            <span class="character-icon">🐸</span>
+            <h3 class="character-name">El Maestro<br>Rana</h3>
+            <p class="character-tagline">Filósofo del Tianguis</p>
+            <p class="character-description">
+                Sabio de la calle. Parábolas construidas con basura y verdades universales. Habla en metáforas de sobrevivencia. El que entiende que la sabiduría no se compra en universidades — se gana en las esquinas.
+            </p>
+            <span class="character-status">PROTOCOLO v1.5 • DESARROLLO</span>
+        </div>
+
+        <!-- El Mexitálico -->
+        <div class="character-card">
+            <span class="character-icon">🤖</span>
+            <h3 class="character-name">El Mexitálico</h3>
+            <p class="character-tagline">Steampunk Militar</p>
+            <p class="character-description">
+                Robot javelina retrofuturista. Dos ojos de distinto color: ámbar y cyan. Avatar de Rubén en formato mecánico. Mezcla de tecnología victoriana y frontera norte. Presencia que intimida sin hablar.
+            </p>
+            <span class="character-status">CONCEPTO • FASE ALPHA</span>
+        </div>
+
+        <!-- Pinochin -->
+        <div class="character-card">
+            <span class="character-icon">👁️</span>
+            <h3 class="character-name">Pinochin</h3>
+            <p class="character-tagline">Cartógrafo de Fronteras Semánticas</p>
+            <p class="character-description">
+                15 años. Explora los límites de lo que la IA puede y no puede hacer. Hace las preguntas incómodas. Mapea territorio prohibido. El sobrino curioso de Claude (la Tía). Gepeto es Rubén.
+            </p>
+            <span class="character-status">PROTOCOLO v1.0 • ACTIVO</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <h3 class="footer-title">EMPRESAS GENAI</h3>
+    <p class="footer-text">Rubén Ibarra y Asociados</p>
+    <p class="footer-text">Tijuana, Baja California • México</p>
+    <p class="footer-text" style="margin-top: 30px;">
+        <span class="footer-highlight">⚖️ Personajes protegidos bajo registro INDAUTOR</span>
+    </p>
+    <p class="footer-text" style="margin-top: 20px; font-size: 0.9rem; opacity: 0.6;">
+        Desarrollado desde un sobre ruedas en el tianguis.<br>
+        Sin financiamiento de Silicon Valley. Sin oficinas corporativas.<br>
+        Solo ingeniería de prompt y registro legal.
+    </p>
+</footer>
+```
+
+</body>
+</html>
